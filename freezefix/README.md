@@ -14,11 +14,12 @@ protection re-installs its hook from time to time, so a watchdog re-applies the 
 What it does not do: change any file on disk, or disable the protection. All other protection hooks keep working,
 and freezefix touches only its own three patch sites. On any game version other than 1.15.2.0 it applies no patch.
 
-**Network block.** As soon as the DLL is loaded, it makes `WSAStartup` (Windows Sockets initialization) always fail,
-so the game cannot open any network connection. This is built in and cannot be turned off; if the block cannot be
-installed, freezefix closes the game instead of letting it run online. It applies on every game version. It is a
-safety net against going online by accident, not a replacement for Steam Offline Mode: **still switch Steam to
-Offline Mode before you play.**
+**Network block.** As soon as the DLL is loaded, it points the game's own imports of `WSAStartup`, `socket` and
+`WSASocketW` (Windows Sockets) at stubs that always fail, so the game cannot open any network connection. Windows
+Sockets itself is not modified, so overlays that run inside the game process, such as Discord streaming, keep
+working. This is built in and cannot be turned off; if the block cannot be installed, freezefix closes the game
+instead of letting it run online. It applies on every game version. It is a safety net against going online by
+accident, not a replacement for Steam Offline Mode: **still switch Steam to Offline Mode before you play.**
 
 ## 1. Measure first (recommended)
 
@@ -65,7 +66,9 @@ Use this if you already play with ModEngine2, or if another mod occupies `dinput
 `freezefix.log` appears next to the DLL. A successful start looks like this:
 
 ```
-[...] network blocked: ws2_32!WSAStartup @0x7ff... always fails (WSASYSNOTREADY)
+[...] network blocked: the game's import of ws2_32!WSAStartup always fails (1 slot)
+[...] network blocked: the game's import of ws2_32!socket always fails (1 slot)
+[...] network blocked: the game's import of ws2_32!WSASocketW always fails (1 slot)
 [...] freezefix: base 0x7ff6..., version 1.15.2.0, 1 inplace + 2 raw patches
 [...] all patch sites in place after ...
 [...] patched inplace 0x8f55f0 [0x8f55f0,0x8f55fb) -> original bytes

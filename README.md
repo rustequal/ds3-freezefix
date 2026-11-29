@@ -5,7 +5,7 @@
 > "cheater" matchmaking pool, often permanently. Use it ONLY in Steam Offline Mode, and never while connected to
 > FromSoftware's servers. Use it at your own risk.**
 
-The unmodified Dark Souls III 1.15.2.0 has a periodic stutter. During normal gameplay a frame takes about 150 ms
+The original Dark Souls III 1.15.2.0 has a periodic stutter. During normal gameplay a frame takes about 150 ms
 (8 missed frames at 60 FPS) every 30 seconds or so. The cause is the integrity checks of the game's copy
 protection: they hash large memory regions on the render thread.
 
@@ -73,7 +73,7 @@ else.
 
 | File | SHA-256 |
 |------|---------|
-| `freezefix/bin/freezefix.dll` | `affd7df1d93367cc79bfc083c66b7c798c0fccb8bc79712d0011fd1d626e4b95` |
+| `freezefix/bin/freezefix.dll` | `d8a76f093170298056f8a7468fe82e9f1597b4b9a927119addad8e83db874f9c` |
 | `freezemon/bin/freezemon.exe` | `cb11bc920925611b03b4c683713aaa6eb3c2b66661685fda1bdfed06a849e193` |
 
 Toolchain used for the published binaries:

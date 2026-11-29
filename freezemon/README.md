@@ -29,7 +29,7 @@ sampling interval, and `--top` is how many hot locations to list per freeze.
 
 ## Output
 
-The console prints one line per freeze. For example, the unmodified game during gameplay:
+The console prints one line per freeze. For example, the original game during gameplay:
 
 ```
 [freezemon] freeze #59 00:01:52:10 150.5 ms (8 missed), present thread busy 100% mostly game:.text#2
