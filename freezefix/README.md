@@ -37,7 +37,7 @@ you will see regular entries like these, about every 30 seconds:
 1. Copy `bin\freezefix.dll` into the game folder, `...\steamapps\common\DARK SOULS III\Game\`, and rename it to
    **`dinput8.dll`**.
 2. Right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
-   check **Disable fullscreen optimizations**, and click **Apply**. Keep **Full Screen** selected in the game.
+   check **Disable fullscreen optimizations**, and click **Apply**.
 3. Switch Steam to Offline Mode and start the game from Steam as usual.
 
 The game loads `dinput8.dll` from its own folder; freezefix passes every DirectInput call on to the Windows
