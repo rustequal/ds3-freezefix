@@ -24,8 +24,7 @@ afterwards to compare.
 2. Copy [`freezefix/bin/freezefix.dll`](freezefix/bin/freezefix.dll) into the game folder,
    `...\steamapps\common\DARK SOULS III\Game\`, and rename it to **`dinput8.dll`**.
 3. Right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
-   check **Disable fullscreen optimizations**, and click **Apply**. Keep **Full Screen** selected in the game.
-   [Fullscreen Optimizations in Windows](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/)
+   check **Disable fullscreen optimizations**, and click **Apply**.
 4. Start the game from Steam as usual. The game reports that the network is unavailable and runs offline; that is
    expected.
 5. Check `freezefix.log` next to the DLL: it should contain `patched inplace` and two `patched raw` lines (details
