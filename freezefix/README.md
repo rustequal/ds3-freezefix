@@ -14,15 +14,6 @@ protection re-installs its hook from time to time, so a watchdog re-applies the 
 What it does not do: change any file on disk, or disable the protection. All other protection hooks keep working,
 and freezefix touches only its own three patch sites. On any game version other than 1.15.2.0 it applies no patch.
 
-**Fullscreen hitches about once a second.** On the tested Windows 11 setup, bursts of hitches at roughly
-1.051-second intervals appeared after about 14–29 minutes of fullscreen play. In the affected independent-flip
-path, stale Present statistics cause the Windows graphics scheduler to repeatedly reset its VSync estimate.
-The target flip interval becomes 16.9491 ms while the display keeps refreshing every 16.6802 ms, so one flip
-periodically misses its next refresh. The Windows compatibility setting in step 2 addresses this separate
-presentation issue while keeping the game in Full Screen. See
-[Fullscreen stutter after extended play](../README.md#fullscreen-stutter-after-extended-play) for the trace
-findings.
-
 **Network block.** As soon as the DLL is loaded, it points the game's own imports of `WSAStartup`, `socket` and
 `WSASocketW` (Windows Sockets) at stubs that always fail, so the game cannot open any network connection. Windows
 Sockets itself is not modified, so overlays that run inside the game process, such as Discord streaming, keep
@@ -122,3 +113,16 @@ Delete `dinput8.dll` (the renamed freezefix) from the game folder, or remove the
 See [Verifying the binaries](../README.md#verifying-the-binaries-reproducible-build). `src/bodies.json` is the
 patch table: offsets in `DarkSoulsIII.exe` 1.15.2.0 together with the expected and the replacement bytes. Every site
 is checked against the expected bytes in the running game before anything is written.
+
+## Fullscreen hitches about once a second
+
+If you get bursts of hitches about once a second during fullscreen play, try **Disable fullscreen
+optimizations** as described in step 2 of [Install](#2-install). You can keep the game in Full Screen.
+
+On the tested Windows 11 setup, bursts of hitches at roughly
+1.051-second intervals appeared after about 14–29 minutes of fullscreen play. In the affected independent-flip
+path, stale Present statistics cause the Windows graphics scheduler to repeatedly reset its VSync estimate.
+The target flip interval becomes 16.9491 ms while the display keeps refreshing every 16.6802 ms, so one flip
+periodically misses its next refresh. See
+[Fullscreen stutter after extended play](../README.md#fullscreen-stutter-after-extended-play) for the trace
+findings.
