@@ -36,7 +36,7 @@ you will see regular entries like these, about every 30 seconds:
 
 1. Copy `bin\freezefix.dll` into the game folder, `...\steamapps\common\DARK SOULS III\Game\`, and rename it to
    **`dinput8.dll`**.
-2. If you play in Full Screen on Windows, right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
+2. Right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
    check **Disable fullscreen optimizations**, and click **Apply**. Keep **Full Screen** selected in the game.
 3. Switch Steam to Offline Mode and start the game from Steam as usual.
 
@@ -103,17 +103,6 @@ Run freezemon again in game. The regular ~150 ms entries should be gone. What re
 - short hitches of 1 or 2 frames (25 to 35 ms), which you will hardly notice while playing;
 - one long freeze (about 0.5 s) while a save loads.
 
-## Uninstall
-
-Delete `dinput8.dll` (the renamed freezefix) from the game folder, or remove the `external_dlls` entry
-(ModEngine2).
-
-## Build
-
-See [Verifying the binaries](../README.md#verifying-the-binaries-reproducible-build). `src/bodies.json` is the
-patch table: offsets in `DarkSoulsIII.exe` 1.15.2.0 together with the expected and the replacement bytes. Every site
-is checked against the expected bytes in the running game before anything is written.
-
 ## Fullscreen hitches about once a second
 
 If you get bursts of hitches about once a second during fullscreen play, try **Disable fullscreen
@@ -126,3 +115,14 @@ The target flip interval becomes 16.9491 ms while the display keeps refreshing e
 periodically misses its next refresh. See
 [Fullscreen stutter after extended play](../README.md#fullscreen-stutter-after-extended-play) for the trace
 findings.
+
+## Uninstall
+
+Delete `dinput8.dll` (the renamed freezefix) from the game folder, or remove the `external_dlls` entry
+(ModEngine2).
+
+## Build
+
+See [Verifying the binaries](../README.md#verifying-the-binaries-reproducible-build). `src/bodies.json` is the
+patch table: offsets in `DarkSoulsIII.exe` 1.15.2.0 together with the expected and the replacement bytes. Every site
+is checked against the expected bytes in the running game before anything is written.
