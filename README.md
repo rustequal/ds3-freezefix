@@ -23,7 +23,7 @@ afterwards to compare.
 1. Switch Steam to **Offline Mode**.
 2. Copy [`freezefix/bin/freezefix.dll`](freezefix/bin/freezefix.dll) into the game folder,
    `...\steamapps\common\DARK SOULS III\Game\`, and rename it to **`dinput8.dll`**.
-3. If you play in Full Screen on Windows, right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
+3. Right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
    check **Disable fullscreen optimizations**, and click **Apply**. Keep **Full Screen** selected in the game.
    [Fullscreen Optimizations in Windows](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/)
 4. Start the game from Steam as usual. The game reports that the network is unavailable and runs offline; that is
@@ -45,7 +45,7 @@ Use this if you already play with ModEngine2, or if another mod occupies `dinput
    [modengine]
    external_dlls = ["freezefix.dll"]
    ```
-4. If you play in Full Screen, apply **Disable fullscreen optimizations** to `DarkSoulsIII.exe` as in step 3 of
+4. Apply **Disable fullscreen optimizations** to `DarkSoulsIII.exe` as in step 3 of
    [Quick start](#quick-start).
 5. Make sure there is no freezefix `dinput8.dll` in the game folder, switch Steam to Offline Mode and start the
    game with `launchmod_darksouls3.bat`.
@@ -123,11 +123,6 @@ Checked: building from a different directory (with a space in its path) and with
 identical files. Not guaranteed: a different MSVC linker version can produce a different file (the linker version
 is written into the PE header, and layout may change). If the hashes differ, check your `link.exe` version first.
 
-## CI
-
-`.github/workflows/ci.yml` runs on `windows-latest` for both crates: `cargo fmt --check`,
-`cargo clippy --all-targets -- -D warnings`, `cargo build --release --locked` and `cargo test`.
-
 ## Fullscreen stutter after extended play
 
 If you get bursts of hitches about once a second during fullscreen play, try **Disable fullscreen
@@ -145,6 +140,11 @@ That difference accumulates until a flip is scheduled past the next refresh boun
 62 flips then take 63 refreshes, producing the 1.051-second rhythm. Switching to the desktop and back cleared
 the burst in a trace. Disabling Fullscreen Optimizations kept the game in Full Screen and switched it to a
 different direct flip path. That trace showed no repeated resets and a target interval matching the display.
+
+## CI
+
+`.github/workflows/ci.yml` runs on `windows-latest` for both crates: `cargo fmt --check`,
+`cargo clippy --all-targets -- -D warnings`, `cargo build --release --locked` and `cargo test`.
 
 ## Disclaimer
 
