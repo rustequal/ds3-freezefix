@@ -14,17 +14,37 @@ protection: they hash large memory regions on the render thread.
 | [freezemon](freezemon/) | External freeze monitor. Reads DXGI Present and CPU sampling events through ETW; injects nothing into the game. Logs every long frame and where the game spent that time. Use it to measure before and after the fix. |
 | [freezefix](freezefix/) | Runtime fix DLL, installed as the game's `dinput8.dll` (or loaded by ModEngine2). Applies a few small in-memory patches that skip the two stalling hash loops, re-applies them whenever the protection reverts them, and blocks all network access of the game. |
 
+## Fullscreen stutter after extended play
+
+On the tested Windows 11 setup, Dark Souls III could run smoothly in Full Screen for about 14–29 minutes before
+developing bursts of single-refresh hitches roughly every **1.051 seconds**. The ETW captures with those bursts
+showed the game using independent flip in Full Screen. In this path, the Windows graphics scheduler
+(`dxgmms2.sys`) skips updating a per-device Present statistic when an independent flip completes. A later
+Desktop Window Manager (DWM) query checks that old frame number and timestamp against the current VSync model.
+Once the timing error exceeds half the nominal refresh period, Windows resets its VSync estimate. Repeated
+resets keep the target flip interval at 16.9491 ms while the display continues refreshing every 16.6802 ms.
+That difference accumulates until a flip is scheduled past the next refresh boundary. In a steady burst,
+62 flips then take 63 refreshes, producing the 1.051-second rhythm. Switching to the desktop and back cleared
+the burst in a trace. Disabling Fullscreen Optimizations kept the game in Full Screen and switched it to a
+different direct flip path. That trace showed no repeated resets and a target interval matching the display.
+The checkbox below addresses this Windows presentation issue separately from the integrity-check stalls
+handled by freezefix.
+
 ## Quick start
 
-Tip: before installing the fix, measure the stutter with [freezemon](freezemon/) for a few minutes in game, with a
-save loaded. You will see the regular ~150 ms freezes yourself, and you can measure again afterwards to compare.
+Tip: before installing the fix, measure the integrity-check stutter with [freezemon](freezemon/) for a few minutes
+in game, with a save loaded. You will see the regular ~150 ms freezes yourself, and you can measure again
+afterwards to compare.
 
 1. Switch Steam to **Offline Mode**.
 2. Copy [`freezefix/bin/freezefix.dll`](freezefix/bin/freezefix.dll) into the game folder,
    `...\steamapps\common\DARK SOULS III\Game\`, and rename it to **`dinput8.dll`**.
-3. Start the game from Steam as usual. The game reports that the network is unavailable and runs offline; that is
+3. If you play in Full Screen on Windows, right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
+   check **Disable fullscreen optimizations**, and click **Apply**. Keep **Full Screen** selected in the game.
+   [Fullscreen Optimizations in Windows](https://devblogs.microsoft.com/directx/demystifying-full-screen-optimizations/)
+4. Start the game from Steam as usual. The game reports that the network is unavailable and runs offline; that is
    expected.
-4. Check `freezefix.log` next to the DLL: it should contain `patched inplace` and two `patched raw` lines (details
+5. Check `freezefix.log` next to the DLL: it should contain `patched inplace` and two `patched raw` lines (details
    in the [freezefix README](freezefix/README.md#3-check-that-it-works)).
 
 <details>
@@ -41,7 +61,9 @@ Use this if you already play with ModEngine2, or if another mod occupies `dinput
    [modengine]
    external_dlls = ["freezefix.dll"]
    ```
-4. Make sure there is no freezefix `dinput8.dll` in the game folder, switch Steam to Offline Mode and start the
+4. If you play in Full Screen, apply **Disable fullscreen optimizations** to `DarkSoulsIII.exe` as in step 3 of
+   [Quick start](#quick-start).
+5. Make sure there is no freezefix `dinput8.dll` in the game folder, switch Steam to Offline Mode and start the
    game with `launchmod_darksouls3.bat`.
 
 </details>

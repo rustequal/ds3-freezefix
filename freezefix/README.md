@@ -14,6 +14,15 @@ protection re-installs its hook from time to time, so a watchdog re-applies the 
 What it does not do: change any file on disk, or disable the protection. All other protection hooks keep working,
 and freezefix touches only its own three patch sites. On any game version other than 1.15.2.0 it applies no patch.
 
+**Fullscreen hitches about once a second.** On the tested Windows 11 setup, bursts of hitches at roughly
+1.051-second intervals appeared after about 14–29 minutes of fullscreen play. In the affected independent-flip
+path, stale Present statistics cause the Windows graphics scheduler to repeatedly reset its VSync estimate.
+The target flip interval becomes 16.9491 ms while the display keeps refreshing every 16.6802 ms, so one flip
+periodically misses its next refresh. The Windows compatibility setting in step 2 addresses this separate
+presentation issue while keeping the game in Full Screen. See
+[Fullscreen stutter after extended play](../README.md#fullscreen-stutter-after-extended-play) for the trace
+findings.
+
 **Network block.** As soon as the DLL is loaded, it points the game's own imports of `WSAStartup`, `socket` and
 `WSASocketW` (Windows Sockets) at stubs that always fail, so the game cannot open any network connection. Windows
 Sockets itself is not modified, so overlays that run inside the game process, such as Discord streaming, keep
@@ -36,7 +45,9 @@ you will see regular entries like these, about every 30 seconds:
 
 1. Copy `bin\freezefix.dll` into the game folder, `...\steamapps\common\DARK SOULS III\Game\`, and rename it to
    **`dinput8.dll`**.
-2. Switch Steam to Offline Mode and start the game from Steam as usual.
+2. If you play in Full Screen on Windows, right-click `DarkSoulsIII.exe`, open **Properties → Compatibility**,
+   check **Disable fullscreen optimizations**, and click **Apply**. Keep **Full Screen** selected in the game.
+3. Switch Steam to Offline Mode and start the game from Steam as usual.
 
 The game loads `dinput8.dll` from its own folder; freezefix passes every DirectInput call on to the Windows
 `dinput8.dll`, so input works as usual. If another mod already uses `dinput8.dll` in the game folder, use
@@ -56,7 +67,9 @@ Use this if you already play with ModEngine2, or if another mod occupies `dinput
    [modengine]
    external_dlls = ["freezefix.dll"]
    ```
-4. Make sure there is no freezefix `dinput8.dll` in the game folder, switch Steam to Offline Mode and start the
+4. If you play in Full Screen, apply **Disable fullscreen optimizations** to `DarkSoulsIII.exe` as in step 2 of
+   [Install](#2-install).
+5. Make sure there is no freezefix `dinput8.dll` in the game folder, switch Steam to Offline Mode and start the
    game with `launchmod_darksouls3.bat`.
 
 </details>
