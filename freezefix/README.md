@@ -58,7 +58,7 @@ Use this if you already play with ModEngine2, or if another mod occupies `dinput
    [modengine]
    external_dlls = ["freezefix.dll"]
    ```
-4. If you play in Full Screen, apply **Disable fullscreen optimizations** to `DarkSoulsIII.exe` as in step 2 of
+4. Apply **Disable fullscreen optimizations** to `DarkSoulsIII.exe` as in step 2 of
    [Install](#2-install).
 5. Make sure there is no freezefix `dinput8.dll` in the game folder, switch Steam to Offline Mode and start the
    game with `launchmod_darksouls3.bat`.
